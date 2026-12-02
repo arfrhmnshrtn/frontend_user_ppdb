@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaPhoneAlt, FaLock, FaSignInAlt } from 'react-icons/fa';
+import { FaPhoneAlt, FaLock, FaSignInAlt, FaEye, FaEyeSlash } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import api from '../services/api'; // 1. Tambahkan import API
 
 export default function Login() {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ no_hp: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
 
   // Redirect langsung ke dashboard jika token masih ada di localStorage
   useEffect(() => {
@@ -124,11 +125,27 @@ export default function Login() {
                   <FaLock />
                 </div>
                 <input
-                  type="password" name="password" required
-                  className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                  type={showPassword ? 'text' : 'password'} name="password" required
+                  className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
                   placeholder="Masukkan password"
                   value={formData.password} onChange={handleChange}
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-600 transition-colors"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                </button>
+              </div>
+              <div className="mt-2 text-right">
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-bold text-blue-600 hover:text-blue-500 transition-colors"
+                >
+                  Lupa Password?
+                </Link>
               </div>
             </div>
 

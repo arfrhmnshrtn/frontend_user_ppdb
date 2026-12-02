@@ -12,6 +12,8 @@ import Jurusan from './pages/Jurusan';
 import Alur from './pages/Alur';
 import Register from './pages/Register';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ChatAI from './pages/ChatAI';
 
 // 3. Import Halaman Portal Siswa
 import DashboardSiswa from './pages/siswa/DashboardSiswa';
@@ -33,6 +35,7 @@ const NotFound = () => (
 export default function App() {
   // Ambil data lokasi URL aktif saat ini untuk mendeteksi pergantian halaman oleh Framer Motion
   const location = useLocation();
+  const isChatAIPage = location.pathname === '/chat-ai';
 
   // ==========================================================
   // 🚀 KUNCI RAHASIA: AUTO SCROLL TO TOP SAAT PINDAH HALAMAN
@@ -45,11 +48,11 @@ export default function App() {
 
   return (
     <div className="font-sans text-slate-800 selection:bg-blue-200 flex flex-col min-h-screen">
-      {/* Navbar akan selalu tampil di atas */}
-      <Navbar />
+      {/* Navbar disembunyikan pada halaman Chat AI */}
+      {!isChatAIPage && <Navbar />}
       
       {/* Area Konten Utama yang berubah-ubah sesuai URL */}
-      <main className="flex-grow pt-20"> 
+      <main className={`flex-grow ${!isChatAIPage ? 'pt-20' : ''}`}> 
         {/* AnimatePresence dengan mode="wait" memastikan halaman lama 
           menyelesaikan animasi hilangnya (exit) terlebih dahulu sebelum halaman baru masuk (initial)
         */}
@@ -59,10 +62,12 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/jurusan" element={<Jurusan />} />
             <Route path="/alur" element={<Alur />} />
+            <Route path="/chat-ai" element={<ChatAI />} />
             
             {/* AREA OTENTIKASI */}
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
 
             {/* AREA PORTAL SISWA */}
             <Route path="/siswa">
@@ -81,8 +86,8 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Footer akan selalu tampil di bawah */}
-      <Footer />
+      {/* Footer disembunyikan pada halaman Chat AI */}
+      {!isChatAIPage && <Footer />}
     </div>
   );
 }

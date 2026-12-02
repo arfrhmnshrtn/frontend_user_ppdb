@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FaUser, FaPhoneAlt, FaLock, FaKey, FaArrowLeft } from 'react-icons/fa';
+import { FaUser, FaPhoneAlt, FaLock, FaKey, FaArrowLeft, FaEye, FaEyeSlash } from 'react-icons/fa';
 import Swal from 'sweetalert2';
 import api from '../services/api';
 
@@ -21,6 +21,7 @@ export default function Register() {
     no_hp: '',
     password: ''
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [step, setStep] = useState('REGISTER'); // 'REGISTER' | 'OTP'
   const [otp, setOtp] = useState('');
 
@@ -193,11 +194,19 @@ export default function Register() {
                     <FaLock />
                   </div>
                   <input
-                    type="password" name="password" required
-                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                    type={showPassword ? 'text' : 'password'} name="password" required
+                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
                     placeholder="Minimal 6 karakter"
                     value={formData.password} onChange={handleChange}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-600 transition-colors"
+                    tabIndex={-1}
+                  >
+                    {showPassword ? <FaEyeSlash /> : <FaEye />}
+                  </button>
                 </div>
               </div>
 

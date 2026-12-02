@@ -1,11 +1,11 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, EffectFade, Pagination } from 'swiper/modules';
 import { Link } from 'react-router-dom';
-import { FaLeaf, FaCarSide, FaNetworkWired, FaCalculator, FaCheckCircle, FaUserTie, FaBuilding, FaUsers } from 'react-icons/fa';
+import { FaLeaf, FaCarSide, FaNetworkWired, FaCalculator, FaCheckCircle, FaUserTie, FaBuilding, FaUsers, FaCommentDots, FaTimes, FaRobot, FaWhatsapp } from 'react-icons/fa';
 
 // Import Hooks Canggih dari Framer Motion
-import { motion, useScroll, useTransform, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue, useMotionTemplate } from 'framer-motion';
 import ScrollReveal from '../components/ScrollReveal';
 import PageTransition from '../components/PageTransition'; // <-- IMPORT TRANSISI DI SINI
 
@@ -56,6 +56,8 @@ function SpotlightCard({ children, className = "" }) {
 // HALAMAN UTAMA (HOME)
 // =====================================================================
 export default function Home() {
+  const [isChatMenuOpen, setIsChatMenuOpen] = useState(false);
+
   // 1. Setup untuk Scroll Progress Bar di paling atas layar
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -246,6 +248,81 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* FLOATING MENU TOMBOL CHAT */}
+        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+          <AnimatePresence>
+            {isChatMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: 15, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 15, scale: 0.95 }}
+                transition={{ duration: 0.2 }}
+                className="mb-3 w-72 bg-white border border-slate-200 overflow-hidden"
+              >
+                <div className="bg-slate-900 text-white px-4 py-3 border-b border-slate-800">
+                  <p className="text-xs font-bold uppercase tracking-widest text-blue-400">Layanan Bantuan</p>
+                  <h4 className="text-sm font-extrabold">Pilih Saluran Chat</h4>
+                </div>
+
+                <div className="divide-y divide-slate-100">
+                  {/* Opsi 1: Chat dengan Asisten AI */}
+                  <Link
+                    to="/chat-ai"
+                    className="w-full flex items-center gap-3.5 p-4 text-left hover:bg-blue-50 transition-colors group"
+                  >
+                    <div className="w-10 h-10 bg-blue-100 text-blue-600 flex items-center justify-center text-xl shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                      <FaRobot />
+                    </div>
+                    <div>
+                      <p className="text-sm font-extrabold text-slate-800 group-hover:text-blue-600 transition-colors">
+                        Chat dengan Asisten AI
+                      </p>
+                      <p className="text-xs text-slate-500 font-medium">
+                        Tanya jawab otomatis seputar SPMB
+                      </p>
+                    </div>
+                  </Link>
+
+                  {/* Opsi 2: Chat WA Panitia */}
+                  <button
+                    type="button"
+                    className="w-full flex items-center gap-3.5 p-4 text-left hover:bg-green-50 transition-colors group"
+                  >
+                    <div className="w-10 h-10 bg-green-100 text-green-600 flex items-center justify-center text-xl shrink-0 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                      <FaWhatsapp />
+                    </div>
+                    <div>
+                      <p className="text-sm font-extrabold text-slate-800 group-hover:text-green-600 transition-colors">
+                        Chat WA Panitia
+                      </p>
+                      <p className="text-xs text-slate-500 font-medium">
+                        Hubungi langsung panitia SPMB
+                      </p>
+                    </div>
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Tombol Utama Toggle Chat */}
+          <button
+            type="button"
+            onClick={() => setIsChatMenuOpen(!isChatMenuOpen)}
+            className="flex items-center gap-2.5 bg-blue-600 hover:bg-blue-700 text-white px-5 py-3.5 font-bold text-sm shadow-xl shadow-blue-600/30 transition-all active:scale-95"
+          >
+            {isChatMenuOpen ? (
+              <>
+                <FaTimes className="text-lg" />
+              </>
+            ) : (
+              <>
+                <FaCommentDots className="text-lg" />
+              </>
+            )}
+          </button>
+        </div>
 
       </div>
     </PageTransition>
