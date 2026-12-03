@@ -12,7 +12,6 @@ export default function Navbar() {
 
   const menuItems = [
     { name: 'Beranda', path: '/' },
-    { name: 'Jurusan', path: '/jurusan' },
     { name: 'Alur & Info', path: '/alur' },
   ];
 
@@ -21,13 +20,13 @@ export default function Navbar() {
   return (
     <nav className="fixed w-full z-50 shadow-sm">
       {/* Top Bar (Info Kontak) */}
-      <div className="bg-slate-900 text-white py-2 px-4 hidden md:block">
+      <div className="bg-[#064e3b] text-white py-2 px-4 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between text-xs font-medium">
           <div className="flex gap-6">
-            <span className="flex items-center gap-2"><FaEnvelope className="text-blue-400" /> smknsatusp@gmail.com</span>
-            <span className="flex items-center gap-2"><FaPhoneAlt className="text-blue-400" /> 0815-4117-9123</span>
+            <span className="flex items-center gap-2"><FaEnvelope className="text-[#facc15]" /> smknsatusp@gmail.com</span>
+            <span className="flex items-center gap-2"><FaPhoneAlt className="text-[#facc15]" /> 0815-4117-9123</span>
           </div>
-          <span className="flex items-center gap-2"><FaMapMarkerAlt className="text-blue-400" /> Mesuji, Lampung</span>
+          <span className="flex items-center gap-2"><FaMapMarkerAlt className="text-[#facc15]" /> Mesuji, Lampung</span>
         </div>
       </div>
 
@@ -45,7 +44,7 @@ export default function Navbar() {
               />
               <div>
                 <h1 className="text-xl font-extrabold text-slate-800 leading-tight">PPDB SMKN 1</h1>
-                <p className="text-[10px] text-blue-600 font-bold uppercase tracking-widest">Simpang Pematang</p>
+                <p className="text-[10px] text-[#065f46] font-bold uppercase tracking-widest">Simpang Pematang</p>
               </div>
             </Link>
 
@@ -55,7 +54,7 @@ export default function Navbar() {
                 <Link
                   key={item.path}
                   to={item.path}
-                  className={`text-sm font-bold transition-colors ${isActive(item.path) ? 'text-blue-600' : 'text-slate-600 hover:text-blue-600'
+                  className={`text-sm font-bold transition-colors ${isActive(item.path) ? 'text-[#065f46]' : 'text-slate-600 hover:text-[#065f46]'
                     }`}
                 >
                   {item.name}
@@ -63,7 +62,7 @@ export default function Navbar() {
               ))}
               <Link
                 to={portalPath}
-                className="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 font-bold text-sm hover:bg-blue-700 transition-all shadow-md shadow-blue-200"
+                className="flex items-center gap-2 bg-[#065f46] text-white px-5 py-2.5 font-bold text-sm hover:bg-[#047857] transition-all shadow-md shadow-emerald-200"
               >
                 <FaSignInAlt /> Portal Siswa
               </Link>
@@ -87,7 +86,7 @@ export default function Navbar() {
               key={item.path}
               to={item.path}
               onClick={() => setIsOpen(false)}
-              className={`block py-3 px-4 font-bold ${isActive(item.path) ? 'bg-blue-50 text-blue-600' : 'text-slate-600'
+              className={`block py-3 px-4 font-bold ${isActive(item.path) ? 'bg-emerald-50 text-[#065f46]' : 'text-slate-600'
                 }`}
             >
               {item.name}
@@ -96,7 +95,7 @@ export default function Navbar() {
           <Link
             to={portalPath}
             onClick={() => setIsOpen(false)}
-            className="block w-full bg-blue-600 text-white text-center py-3 font-bold"
+            className="block w-full bg-[#065f46] text-[#facc15] text-center py-3 font-bold"
           >
             Masuk ke Portal
           </Link>

@@ -62,7 +62,7 @@ export default function Register() {
         icon: 'info',
         title: 'Kode OTP Dikirim!',
         text: response?.data?.message || `Silakan masukkan kode OTP yang dikirim ke nomor ${formData.no_hp}.`,
-        confirmButtonColor: '#2563eb',
+        confirmButtonColor: '#065f46',
       }).then(() => {
         setStep('OTP');
       });
@@ -109,7 +109,7 @@ export default function Register() {
         icon: 'success',
         title: 'Verifikasi Berhasil!',
         text: response?.data?.message || 'Akun SPMB Berhasil Dibuat! Silakan masuk menggunakan Nomor HP dan Password Anda.',
-        confirmButtonColor: '#2563eb',
+        confirmButtonColor: '#065f46',
       }).then(() => {
         navigate('/login');
       });
@@ -136,7 +136,7 @@ export default function Register() {
           {step === 'REGISTER' ? (
             <>
               Atau{' '}
-              <Link to="/login" className="font-bold text-blue-600 hover:text-blue-500 transition-colors">
+              <Link to="/login" className="font-bold text-[#065f46] hover:text-[#047857] transition-colors">
                 sudah punya akun? Masuk di sini
               </Link>
             </>
@@ -150,7 +150,7 @@ export default function Register() {
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white py-8 px-4 shadow-xl shadow-slate-200/50 sm:px-10 border border-slate-100">
+        <div className="bg-white py-8 px-4 shadow-xl shadow-slate-200/50 sm:px-10 border border-slate-200 border-t-4 border-t-[#065f46]">
           {step === 'REGISTER' ? (
             <form className="space-y-5" onSubmit={handleSubmit}>
 
@@ -163,7 +163,7 @@ export default function Register() {
                   </div>
                   <input
                     type="text" name="name" required
-                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                    className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
                     placeholder="Sesuai Ijazah / KK"
                     value={formData.name} onChange={handleChange}
                   />
@@ -179,7 +179,7 @@ export default function Register() {
                   </div>
                   <input
                     type="tel" name="no_hp" required
-                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                    className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
                     placeholder="Contoh: 082258463705"
                     value={formData.no_hp} onChange={handleChange}
                   />
@@ -195,14 +195,14 @@ export default function Register() {
                   </div>
                   <input
                     type={showPassword ? 'text' : 'password'} name="password" required
-                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                    className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
                     placeholder="Minimal 6 karakter"
                     value={formData.password} onChange={handleChange}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-600 transition-colors"
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#065f46] transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -213,7 +213,7 @@ export default function Register() {
               <div>
                 <button
                   type="submit"
-                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all active:scale-95 shadow-blue-200"
+                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition-all active:scale-95 shadow-emerald-200"
                 >
                   Daftar Akun Sekarang
                 </button>
@@ -231,7 +231,7 @@ export default function Register() {
                   </div>
                   <input
                     type="text" name="otp" required autoFocus
-                    className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all tracking-widest font-bold"
+                    className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all tracking-widest font-bold"
                     placeholder="Masukkan kode OTP (contoh: 4829)"
                     value={otp}
                     onChange={(e) => setOtp(e.target.value)}
@@ -242,7 +242,7 @@ export default function Register() {
               <div className="space-y-3">
                 <button
                   type="submit"
-                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all active:scale-95 shadow-blue-200"
+                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-[#facc15] bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition-all active:scale-95 shadow-emerald-200"
                 >
                   Verifikasi OTP
                 </button>

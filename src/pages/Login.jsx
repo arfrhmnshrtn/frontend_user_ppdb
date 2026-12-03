@@ -58,7 +58,7 @@ export default function Login() {
           icon: 'success',
           title: 'Login Berhasil',
           text: response?.data?.message || 'Selamat datang kembali di Portal SPMB!',
-          confirmButtonColor: '#2563eb',
+          confirmButtonColor: '#065f46',
           timer: 1500,
           showConfirmButton: false
         }).then(() => {
@@ -91,14 +91,14 @@ export default function Login() {
         </h2>
         <p className="mt-2 text-center text-sm text-slate-600">
           Belum punya akun?{' '}
-          <Link to="/register" className="font-bold text-blue-600 hover:text-blue-500 transition-colors">
+          <Link to="/register" className="font-bold text-[#065f46] hover:text-[#047857] transition-colors">
             Daftar di sini
           </Link>
         </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4">
-        <div className="bg-white py-8 px-4 shadow-xl shadow-slate-200/50 sm:px-10 border border-slate-100">
+        <div className="bg-white py-8 px-4 shadow-xl shadow-slate-200/50 sm:px-10 border border-slate-200 border-t-4 border-t-[#065f46]">
           <form className="space-y-6" onSubmit={handleSubmit}>
             
             {/* INPUT NO HP */}
@@ -110,7 +110,7 @@ export default function Login() {
                 </div>
                 <input
                   type="tel" name="no_hp" required
-                  className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                  className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 sm:text-sm border-slate-200 py-3 border transition-all"
                   placeholder="Masukkan nomor HP terdaftar"
                   value={formData.no_hp} onChange={handleChange}
                 />
@@ -126,14 +126,14 @@ export default function Login() {
                 </div>
                 <input
                   type={showPassword ? 'text' : 'password'} name="password" required
-                  className="focus:ring-blue-500 focus:border-blue-500 block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
+                  className="focus:ring-[#065f46] focus:border-[#065f46] focus:outline-none block w-full pl-10 pr-10 sm:text-sm border-slate-200 py-3 border transition-all"
                   placeholder="Masukkan password"
                   value={formData.password} onChange={handleChange}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-blue-600 transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-[#065f46] transition-colors"
                   tabIndex={-1}
                 >
                   {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -142,7 +142,7 @@ export default function Login() {
               <div className="mt-2 text-right">
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-bold text-blue-600 hover:text-blue-500 transition-colors"
+                  className="text-xs font-bold text-[#065f46] hover:text-[#047857] transition-colors"
                 >
                   Lupa Password?
                 </Link>
@@ -152,14 +152,14 @@ export default function Login() {
             <div>
               <button 
                 type="submit" 
-                className="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all active:scale-95 shadow-blue-200"
+                className="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition-all active:scale-95 shadow-emerald-200"
               >
                 <FaSignInAlt /> Masuk Ke Portal
               </button>
             </div>
 
             <div className="text-center">
-              <Link to="/alur" className="text-xs text-slate-400 hover:text-blue-600 transition-colors">
+              <Link to="/alur" className="text-xs text-slate-400 hover:text-[#065f46] transition-colors">
                 Lupa password atau kendala teknis? Hubungi Panitia
               </Link>
             </div>
