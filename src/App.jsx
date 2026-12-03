@@ -36,6 +36,7 @@ export default function App() {
   // Ambil data lokasi URL aktif saat ini untuk mendeteksi pergantian halaman oleh Framer Motion
   const location = useLocation();
   const isChatAIPage = location.pathname === '/chat-ai';
+  const hideFooter = isChatAIPage || location.pathname === '/login' || location.pathname === '/register';
 
   // ==========================================================
   // 🚀 KUNCI RAHASIA: AUTO SCROLL TO TOP SAAT PINDAH HALAMAN
@@ -86,8 +87,8 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* Footer disembunyikan pada halaman Chat AI */}
-      {!isChatAIPage && <Footer />}
+      {/* Footer disembunyikan pada halaman Chat AI, Login, dan Register */}
+      {!hideFooter && <Footer />}
     </div>
   );
 }
