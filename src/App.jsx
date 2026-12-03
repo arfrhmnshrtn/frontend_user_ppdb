@@ -37,6 +37,7 @@ export default function App() {
   const location = useLocation();
   const isChatAIPage = location.pathname === '/chat-ai';
   const hideFooter = isChatAIPage || location.pathname === '/login' || location.pathname === '/register';
+  const isDashboardSiswa = location.pathname === '/siswa/dashboard';
 
   // ==========================================================
   // 🚀 KUNCI RAHASIA: AUTO SCROLL TO TOP SAAT PINDAH HALAMAN
@@ -88,7 +89,7 @@ export default function App() {
       </main>
 
       {/* Footer disembunyikan pada halaman Chat AI, Login, dan Register */}
-      {!hideFooter && <Footer />}
+      {!hideFooter && <Footer minimal={isDashboardSiswa} />}
     </div>
   );
 }
