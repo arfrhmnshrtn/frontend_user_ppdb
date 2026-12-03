@@ -242,7 +242,7 @@ export default function Register() {
               <div className="space-y-3">
                 <button
                   type="submit"
-                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-[#facc15] bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition-all active:scale-95 shadow-emerald-200"
+                  className="w-full flex justify-center py-3.5 px-4 border border-transparent shadow-md text-sm font-bold text-white bg-[#065f46] hover:bg-[#047857] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#065f46] transition-all active:scale-95 shadow-emerald-200"
                 >
                   Verifikasi OTP
                 </button>

@@ -47,7 +47,7 @@ function renderInlineMarkdown(text) {
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 bg-slate-100 text-blue-700 font-mono text-xs rounded"
+          className="px-1.5 py-0.5 bg-emerald-50 text-[#065f46] border border-emerald-200 font-mono text-xs"
         >
           {token.slice(1, -1)}
         </code>
@@ -316,35 +316,74 @@ export default function ChatAI() {
 
   return (
     <PageTransition>
-      <div className="bg-slate-50 h-screen py-4 sm:py-6 px-3 sm:px-6 lg:px-8 font-sans flex flex-col">
+      <div className="bg-slate-100 h-[100dvh] p-0 sm:py-5 sm:px-6 lg:px-8 font-sans flex flex-col">
         <div className="max-w-4xl w-full mx-auto flex-1 flex flex-col min-h-0">
+          {/* TOP BAR NAVIGATION */}
+          <div className="flex items-center justify-between gap-2 px-3 py-2 sm:px-0 sm:py-0 sm:mb-3 bg-white sm:bg-transparent border-b border-slate-200 sm:border-b-0">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#065f46] bg-slate-50 sm:bg-white border border-slate-200 hover:border-[#065f46] px-2.5 sm:px-3.5 py-1.5 sm:py-2 transition-colors shadow-sm"
+            >
+              <FaArrowLeft />
+              <span>Beranda</span>
+            </Link>
+
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <div
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold border shadow-sm ${
+                  isQuotaExhausted
+                    ? 'bg-red-50 border-red-300 text-red-700'
+                    : 'bg-[#064e3b] border-[#065f46] text-white'
+                }`}
+              >
+                Kuota: {quota.remaining}/{quota.limit}
+              </div>
+
+              {messages.length > 1 && (
+                <button
+                  type="button"
+                  onClick={handleNewOrClearChat}
+                  disabled={isTyping}
+                  className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-slate-600 hover:text-red-600 bg-slate-50 sm:bg-white border border-slate-200 hover:border-red-300 px-2.5 sm:px-3 py-1.5 sm:py-2 transition-colors shadow-sm disabled:opacity-50"
+                >
+                  <FaTrashAlt />
+                  <span className="hidden sm:inline">Reset Chat</span>
+                  <span className="sm:hidden">Reset</span>
+                </button>
+              )}
+            </div>
+          </div>
+
           {/* MAIN CHAT CONTAINER */}
-          <div className="bg-white border border-slate-200 shadow-xl shadow-slate-200/50 flex-1 flex flex-col overflow-hidden min-h-0">
+          <div className="bg-white border-0 sm:border sm:border-slate-200 border-t-4 border-t-[#facc15] shadow-2xl shadow-emerald-950/10 flex-1 flex flex-col overflow-hidden min-h-0">
             {/* CHAT HEADER */}
-            <div className="bg-slate-900 text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 bg-blue-600 text-white flex items-center justify-center text-2xl shrink-0 shadow-md">
+            <div className="bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#047857] text-white px-3.5 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 border-b border-emerald-900 relative overflow-hidden">
+              <div className="pointer-events-none absolute right-0 top-0 h-full w-32 bg-[#facc15]/10 -skew-x-12 translate-x-8" />
+
+              <div className="flex items-center gap-3 sm:gap-4 relative z-10 min-w-0">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#facc15] text-[#064e3b] flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-md">
                   <FaRobot />
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-base sm:text-lg font-black tracking-tight">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h1 className="text-sm sm:text-lg font-black tracking-tight text-white">
                       Asisten AI PPDB
                     </h1>
-                    <span className="bg-blue-600/30 border border-blue-400/40 text-blue-300 text-[10px] font-extrabold uppercase px-2 py-0.5 tracking-widest">
+                    <span className="inline-flex items-center gap-1.5 bg-[#facc15]/20 border border-[#facc15]/50 text-white text-[9px] sm:text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 tracking-widest">
+                      <span className="w-1.5 h-1.5 bg-[#facc15] animate-pulse" />
                       24/7 Online
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 font-medium mt-0.5">
+                  <p className="text-[11px] sm:text-xs text-emerald-100/90 font-medium mt-0.5 truncate">
                     Layanan Informasi Resmi PPDB SMKN 1 Simpang Pematang
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* INFO BANNER */}
-            <div className="bg-blue-50 border-b border-blue-100 px-4 sm:px-6 py-2.5 flex items-center gap-2.5 text-xs text-blue-800 font-semibold">
-              <FaInfoCircle className="text-blue-600 shrink-0" />
+            {/* INFO BANNER (Sembunyikan di mobile kecil agar area chat lebih lega) */}
+            <div className="hidden sm:flex bg-emerald-50/80 border-b border-emerald-200/80 px-6 py-2.5 items-center gap-2.5 text-xs text-[#064e3b] font-semibold">
+              <FaInfoCircle className="text-[#065f46] shrink-0" />
               <span>
                 Tanyakan informasi seputar pendaftaran, persyaratan berkas, jurusan, kuota, jadwal ujian, atau alur seleksi PPDB.
               </span>
@@ -352,10 +391,10 @@ export default function ChatAI() {
 
             {/* ERROR / QUOTA EXHAUSTED BANNER */}
             {(errorMsg || isQuotaExhausted) && (
-              <div className="bg-red-50 border-b border-red-200 px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs text-red-700 font-bold">
-                <div className="flex items-center gap-2">
+              <div className="bg-red-50 border-b border-red-200 px-3.5 sm:px-6 py-2 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-red-700 font-bold">
+                <div className="flex items-center gap-2 min-w-0">
                   <FaExclamationTriangle className="text-red-500 shrink-0" />
-                  <span>
+                  <span className="leading-snug">
                     {errorMsg ||
                       'Batas penggunaan harian AI Chat Anda telah habis. Silakan kembali besok.'}
                   </span>
@@ -373,28 +412,28 @@ export default function ChatAI() {
             )}
 
             {/* MESSAGES AREA */}
-            <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-5 bg-slate-50/50">
+            <div className="flex-1 p-3 sm:p-6 overflow-y-auto space-y-4 sm:space-y-5 bg-slate-50/70">
               {messages.map((msg) => {
                 const isAI = msg.sender === 'ai';
                 const isCopied = copiedId === msg.id;
                 return (
                   <div
                     key={msg.id}
-                    className={`flex items-start gap-3 ${isAI ? 'justify-start' : 'justify-end'}`}
+                    className={`flex items-start gap-2 sm:gap-3 ${isAI ? 'justify-start' : 'justify-end'}`}
                   >
                     {isAI && (
-                      <div className="w-9 h-9 bg-blue-600 text-white flex items-center justify-center text-base shrink-0 mt-0.5">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 bg-[#065f46] text-[#facc15] border border-[#047857] flex items-center justify-center text-xs sm:text-base shrink-0 mt-0.5 shadow-sm">
                         <FaRobot />
                       </div>
                     )}
 
                     <div
-                      className={`max-w-[85%] sm:max-w-[75%] ${isAI ? '' : 'text-right'}`}
+                      className={`max-w-[86%] sm:max-w-[75%] ${isAI ? '' : 'text-right'}`}
                     >
-                      <div className="flex items-center gap-2 mb-1 text-[11px] font-bold text-slate-400">
+                      <div className="flex items-center gap-1.5 sm:gap-2 mb-1 text-[10px] sm:text-[11px] font-bold text-slate-400">
                         {isAI ? (
                           <>
-                            <span className="text-slate-700">Asisten AI</span>
+                            <span className="text-[#065f46] font-extrabold">Asisten AI</span>
                             <span>&bull;</span>
                             <span>{msg.time}</span>
                           </>
@@ -402,34 +441,34 @@ export default function ChatAI() {
                           <>
                             <span className="ml-auto">{msg.time}</span>
                             <span>&bull;</span>
-                            <span className="text-blue-600">Anda</span>
+                            <span className="text-[#065f46] font-extrabold">Anda</span>
                           </>
                         )}
                       </div>
 
                       <div
-                        className={`p-4 text-sm leading-relaxed font-medium shadow-sm ${
+                        className={`p-3 sm:p-4 text-[13px] sm:text-sm leading-relaxed font-medium shadow-sm ${
                           isAI
-                            ? 'bg-white border border-slate-200 text-slate-800 text-left'
-                            : 'bg-blue-600 text-white text-left'
+                            ? 'bg-white border border-slate-200 border-l-4 border-l-[#065f46] text-slate-800 text-left'
+                            : 'bg-[#065f46] border border-[#047857] text-white text-left shadow-md shadow-emerald-900/10'
                         }`}
                       >
                         {isAI ? (
                           <MarkdownMessage text={msg.text} />
                         ) : (
-                          <p className="whitespace-pre-wrap">{msg.text}</p>
+                          <p className="whitespace-pre-wrap break-words">{msg.text}</p>
                         )}
 
                         {isAI && (
-                          <div className="mt-3 pt-2 border-t border-slate-100 flex justify-end">
+                          <div className="mt-2.5 sm:mt-3 pt-2 border-t border-slate-100 flex justify-end">
                             <button
                               type="button"
                               onClick={() => handleCopyMessage(msg.id, msg.text)}
-                              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-blue-600 transition-colors"
+                              className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-400 hover:text-[#065f46] transition-colors"
                             >
                               {isCopied ? (
                                 <>
-                                  <FaCheck className="text-emerald-500" />
+                                  <FaCheck className="text-emerald-600" />
                                   <span className="text-emerald-600">
                                     Tersalin
                                   </span>
@@ -447,7 +486,7 @@ export default function ChatAI() {
                     </div>
 
                     {!isAI && (
-                      <div className="w-9 h-9 bg-slate-800 text-white flex items-center justify-center text-sm shrink-0 mt-0.5">
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 bg-[#facc15] text-[#064e3b] flex items-center justify-center text-xs sm:text-sm shrink-0 mt-0.5 shadow-sm">
                         <FaUser />
                       </div>
                     )}
@@ -457,19 +496,19 @@ export default function ChatAI() {
 
               {/* TYPING INDICATOR */}
               {isTyping && (
-                <div className="flex items-start gap-3 justify-start">
-                  <div className="w-9 h-9 bg-blue-600 text-white flex items-center justify-center text-base shrink-0 mt-0.5">
+                <div className="flex items-start gap-2 sm:gap-3 justify-start">
+                  <div className="w-7 h-7 sm:w-9 sm:h-9 bg-[#065f46] text-[#facc15] border border-[#047857] flex items-center justify-center text-xs sm:text-base shrink-0 mt-0.5">
                     <FaRobot />
                   </div>
-                  <div className="bg-white border border-slate-200 px-4 py-3 text-xs font-bold text-slate-500 shadow-sm flex items-center gap-2">
+                  <div className="bg-white border border-slate-200 border-l-4 border-l-[#facc15] px-3.5 py-2.5 sm:px-4 sm:py-3 text-xs font-bold text-[#064e3b] shadow-sm flex items-center gap-2.5">
                     <span className="inline-flex gap-1">
-                      <span className="w-2 h-2 bg-blue-500 rounded-full animate-bounce" />
+                      <span className="w-2 h-2 bg-[#065f46] animate-bounce" />
                       <span
-                        className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-[#fbbf24] animate-bounce"
                         style={{ animationDelay: '0.15s' }}
                       />
                       <span
-                        className="w-2 h-2 bg-blue-500 rounded-full animate-bounce"
+                        className="w-2 h-2 bg-[#065f46] animate-bounce"
                         style={{ animationDelay: '0.3s' }}
                       />
                     </span>
@@ -481,20 +520,20 @@ export default function ChatAI() {
               <div ref={chatEndRef} />
             </div>
 
-            {/* QUICK QUESTIONS SUGGESTIONS (Hanya tampil sebelum user mengirim pesan) */}
+            {/* QUICK QUESTIONS SUGGESTIONS (Hanya tampil sebelum user mengirim pesan; swipeable horizontal di mobile) */}
             {messages.length === 1 && (
-              <div className="px-4 sm:px-6 py-3 bg-white border-t border-slate-100">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                  <FaLightbulb className="text-blue-500" /> Pertanyaan yang Disarankan:
+              <div className="px-3 sm:px-6 py-2.5 sm:py-3.5 bg-slate-50 border-t border-slate-200">
+                <p className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#065f46] mb-2 flex items-center gap-1.5">
+                  <FaLightbulb className="text-[#fbbf24]" /> Pertanyaan yang Disarankan:
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex overflow-x-auto sm:flex-wrap gap-2 pb-1 sm:pb-0">
                   {SUGGESTED_QUESTIONS.map((q, index) => (
                     <button
                       key={index}
                       type="button"
                       disabled={isTyping || isQuotaExhausted}
                       onClick={() => handleQuickQuestion(q)}
-                      className="text-xs font-bold text-slate-600 bg-slate-100 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 hover:border-blue-300 px-3 py-1.5 transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="shrink-0 sm:shrink text-xs font-bold text-slate-700 bg-white hover:bg-emerald-50 hover:text-[#065f46] border border-slate-200 hover:border-[#065f46] px-3 py-2 transition-colors text-left shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {q}
                     </button>
@@ -506,9 +545,9 @@ export default function ChatAI() {
             {/* CHAT INPUT FORM */}
             <form
               onSubmit={handleSendMessage}
-              className="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 sm:gap-3"
+              className="p-2.5 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 sm:gap-3"
             >
-              <div className="flex-1 relative">
+              <div className="flex-1 relative min-w-0">
                 <input
                   type="text"
                   value={inputText}
@@ -517,19 +556,19 @@ export default function ChatAI() {
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder={
                     isQuotaExhausted
-                      ? 'Kuota chat hari ini sudah habis...'
-                      : 'Ketik pertanyaan seputar PPDB di sini...'
+                      ? 'Kuota chat hari ini habis...'
+                      : 'Ketik pertanyaan PPDB...'
                   }
-                  className="w-full border border-slate-300 focus:border-blue-600 focus:outline-none px-4 py-3 text-sm font-medium text-slate-800 bg-slate-50 focus:bg-white transition-colors disabled:bg-slate-100 disabled:text-slate-400"
+                  className="w-full border-2 border-slate-200 focus:border-[#065f46] focus:outline-none px-3 sm:px-4 py-2.5 sm:py-3 text-sm font-medium text-slate-800 bg-slate-50 focus:bg-white transition-colors disabled:bg-slate-100 disabled:text-slate-400"
                 />
               </div>
               <button
                 type="submit"
                 disabled={isTyping || !inputText.trim() || isQuotaExhausted}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-5 sm:px-6 py-3 font-bold text-sm flex items-center gap-2 transition-all active:scale-95 shadow-md shadow-blue-200 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="bg-[#065f46] hover:bg-[#047857] text-white px-4 sm:px-6 py-2.5 sm:py-3.5 font-extrabold text-sm flex items-center gap-2 transition-all active:scale-95 shadow-md shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                <span>{isTyping ? 'Mengirim...' : 'Kirim'}</span>
-                <FaPaperPlane className="text-xs" />
+                <span className="hidden sm:inline">{isTyping ? 'Mengirim...' : 'Kirim'}</span>
+                <FaPaperPlane className="text-sm sm:text-xs" />
               </button>
             </form>
           </div>

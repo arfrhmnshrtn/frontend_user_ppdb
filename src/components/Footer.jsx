@@ -1,5 +1,4 @@
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaInstagram, FaYoutube, FaArrowRight } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
 // Import logo dari folder assets
 import logoSekolah from '../assets/logo.png';
 
@@ -10,7 +9,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
           
           {/* Brand & Logo Section */}
-          <div className="md:col-span-5 space-y-6">
+          <div className="md:col-span-7 space-y-6">
             <div className="flex items-center gap-4">
               <div className="bg-white p-1.5 shadow-lg">
                 <img 
@@ -34,18 +33,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-3">
-            <h3 className="text-white font-bold text-lg mb-6">Navigasi</h3>
-            <ul className="space-y-4">
-              <li><Link to="/jurusan" className="hover:text-[#facc15] flex items-center gap-2 group"><FaArrowRight className="text-[10px] opacity-0 group-hover:opacity-100 transition-all" /> Program Keahlian</Link></li>
-              <li><Link to="/alur" className="hover:text-[#facc15] flex items-center gap-2 group"><FaArrowRight className="text-[10px] opacity-0 group-hover:opacity-100 transition-all" /> Alur Pendaftaran</Link></li>
-              <li><Link to="/login" className="hover:text-[#facc15] flex items-center gap-2 group"><FaArrowRight className="text-[10px] opacity-0 group-hover:opacity-100 transition-all" /> Portal Siswa</Link></li>
-            </ul>
-          </div>
-
           {/* Contact Info */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-5">
             <h3 className="text-white font-bold text-lg mb-6">Hubungi Kami</h3>
             <div className="space-y-4">
               <div className="flex items-start gap-4">

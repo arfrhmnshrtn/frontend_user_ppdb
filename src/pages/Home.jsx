@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FaGraduationCap,
@@ -25,6 +25,25 @@ import PageTransition from '../components/PageTransition';
 export default function Home() {
   const [isChatMenuOpen, setIsChatMenuOpen] = useState(false);
   const [openSection, setOpenSection] = useState(null);
+  const chatMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!isChatMenuOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (chatMenuRef.current && !chatMenuRef.current.contains(event.target)) {
+        setIsChatMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, [isChatMenuOpen]);
 
   const toggleSection = (id) => {
     setOpenSection((prev) => (prev === id ? null : id));
@@ -284,7 +303,7 @@ export default function Home() {
         </section>
 
         {/* FLOATING MENU TOMBOL CHAT */}
-        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        <div ref={chatMenuRef} className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
           <AnimatePresence>
             {isChatMenuOpen && (
               <motion.div

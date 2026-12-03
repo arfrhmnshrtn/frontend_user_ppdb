@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaBars, FaTimes, FaSignInAlt } from 'react-icons/fa';
 // Import logo dari folder assets
@@ -7,8 +7,27 @@ import logoSekolah from '../assets/logo.png';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const navRef = useRef(null);
   const isLoggedIn = Boolean(localStorage.getItem('token'));
   const portalPath = isLoggedIn ? '/siswa/dashboard' : '/login';
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('touchstart', handleClickOutside);
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('touchstart', handleClickOutside);
+    };
+  }, [isOpen]);
 
   const menuItems = [
     { name: 'Beranda', path: '/' },
@@ -18,7 +37,7 @@ export default function Navbar() {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <nav className="fixed w-full z-50 shadow-sm">
+    <nav ref={navRef} className="fixed w-full z-50 shadow-sm">
       {/* Top Bar (Info Kontak) */}
       <div className="bg-[#064e3b] text-white py-2 px-4 hidden md:block">
         <div className="max-w-7xl mx-auto flex justify-between text-xs font-medium">
@@ -95,7 +114,7 @@ export default function Navbar() {
           <Link
             to={portalPath}
             onClick={() => setIsOpen(false)}
-            className="block w-full bg-[#065f46] text-[#facc15] text-center py-3 font-bold"
+            className="block w-full bg-[#065f46] text-white text-center py-3 font-bold"
           >
             Masuk ke Portal
           </Link>
